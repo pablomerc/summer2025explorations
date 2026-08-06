@@ -1,0 +1,7 @@
+runs/
+data/
+eval/*/[!.]*.npy
+__pycache__/
+*.pyc
+nohup.out
+slurm-*.out

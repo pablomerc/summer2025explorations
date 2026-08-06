@@ -1,4 +1,5 @@
 .DS_Store
 data/
 models/
+!dual-stage-flow-matching/models/
 figures/

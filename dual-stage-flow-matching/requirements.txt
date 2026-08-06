@@ -1,0 +1,8 @@
+# match torch build to the local accelerator (ROCm build used on this cluster)
+torch>=2.3
+numpy
+scipy
+matplotlib
+pot            # python optimal transport - minibatch OT coupling
+# torchcfm is NOT required: the sigma=0 CFM loss + exact-OT reassignment are
+# implemented directly (train.py / couplings.py) to avoid dependency friction.
