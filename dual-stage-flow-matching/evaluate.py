@@ -300,13 +300,19 @@ def leakage_check(data_dir, res, out_dir, n=2048, seed=0):
         frac = np.abs(pk_p - pk_f) / pk_f
         w1 = sstats.wasserstein_distance(paired.ravel()[::17],
                                          fresh.ravel()[::17])
+        ratio = pk_p / pk_f
         report[kind] = {"pk_frac_median": float(np.median(frac)),
                         "pk_frac_max": float(frac.max()),
+                        "pk_ratio_low5": ratio[:5].tolist(),
+                        "pk_ratio_high5": ratio[-5:].tolist(),
+                        "pk_ratio_median": float(np.median(ratio)),
                         "pdf_w1": float(w1),
                         "std_paired": float(paired.std()),
                         "std_fresh": float(fresh.std())}
         print(f"[leakage] {kind}: median |dP/P| = {np.median(frac):.4f}, "
-              f"max = {frac.max():.4f}, pdf W1 = {w1:.5f}")
+              f"max = {frac.max():.4f}, pdf W1 = {w1:.5f}, "
+              f"paired/fresh ratio low-k={np.round(ratio[:3], 3)} "
+              f"high-k={np.round(ratio[-3:], 3)}")
     with open(os.path.join(out_dir, "leakage_check.json"), "w") as f:
         json.dump(report, f, indent=2)
     return report
